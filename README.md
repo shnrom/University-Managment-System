@@ -2,7 +2,7 @@
 
 A console-based **University Management System** built with **Python** using Object-Oriented Programming (OOP) principles and JSON file storage.
 
-The system allows administrators to manage students, teachers, courses, departments, and generate reports, while teachers and students have their own dedicated portals.
+The system allows administrators to manage students, teachers, courses, and departments, while teachers and students have their own dedicated portals.
 
 ---
 
@@ -41,12 +41,6 @@ The system allows administrators to manage students, teachers, courses, departme
 - Edit Department
 - Delete Department
 - Assign Head of Department
-
-### Reports
-- Student Report
-- Teacher Report
-- Course Report
-- Department Report
 
 ---
 
@@ -92,8 +86,7 @@ University-Management-System/
 │   ├── student_manager.py
 │   ├── teacher_manager.py
 │   ├── course_manager.py
-│   ├── department_manager.py
-│   └── report_manager.py
+│   └── department_manager.py
 │
 ├── models/
 │   ├── user.py
@@ -203,7 +196,7 @@ python main.py
 - Semester Management
 - Course Prerequisites
 - Search Filters
-- CSV/PDF Report Export
+- CSV/PDF Export
 - SQLite/MySQL Database Support
 - Graphical User Interface (Tkinter or PyQt)
 - Web Version using Flask or Django
