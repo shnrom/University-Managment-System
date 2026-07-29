@@ -240,10 +240,8 @@ class TeacherManager:
 
     def assign_course(self):
 
-        courses = load_data("data/courses.json")
         teachers = load_data("data/teachers.json")
-
-        course_id = input("Enter Course ID: ").strip()
+        courses = load_data("data/courses.json")
 
         try:
             teacher_id = int(input("Enter Teacher ID: "))
@@ -251,40 +249,51 @@ class TeacherManager:
             print("Invalid Teacher ID.")
             return
 
-        found_course = False
+        course_id = input("Enter Course ID: ").strip().upper()
+
         found_teacher = False
+        found_course = False
 
-        for course in courses:
+        for teacher in teachers:
 
-            if course["course_id"].lower() == course_id.lower():
+            if teacher["teacher_id"] == teacher_id:
 
-                found_course = True
+                found_teacher = True
 
-                for teacher in teachers:
+                for course in courses:
 
-                    if teacher["teacher_id"] == teacher_id:
+                    if course["course_id"].upper() == course_id.upper():
 
-                        found_teacher = True
+                        found_course = True
 
-                        if teacher_id in course["teacher_ids"]:
-                            print("Teacher already assigned to this course.")
+
+                        if teacher["department"].title() != course["department"].title():
+                            print("Teacher and Course Departments Do Not Match.")
                             return
 
+                        if course_id in teacher["courses"]:
+                            print("Course Already Assigned.")
+                            return
+
+                        if teacher_id in course["teacher_ids"]:
+                            print("Teacher Already Assigned To This Course.")
+                            return
+
+                        teacher["courses"].append(course_id)
                         course["teacher_ids"].append(teacher_id)
 
-                        if course_id not in teacher["courses"]:
-                            teacher["courses"].append(course_id)
-
-                        save_data("data/courses.json", courses)
                         save_data("data/teachers.json", teachers)
+                        save_data("data/courses.json", courses)
 
-                        print("Teacher assigned successfully.")
+                        print("Course Assigned Successfully.")
                         return
 
-        if not found_course:
-            print("Course Not Found.")
-        elif not found_teacher:
+                break
+
+        if not found_teacher:
             print("Teacher Not Found.")
+        elif not found_course:
+            print("Course Not Found.")
             
     def get_teacher_data(self, logged_in_user):
         teachers = load_data("data/teachers.json")
@@ -321,14 +330,14 @@ class TeacherManager:
             print("Teacher Not Found.")
             return
 
-        course_id = input("Enter Course ID: ").strip()
+        course_id = input("Enter Course ID: ").strip().upper()
 
         found_course = False
         assigned = False
 
         for teacher_course in teacher["courses"]:
 
-            if teacher_course.lower() == course_id.lower():
+            if teacher_course.upper() == course_id.upper():
                 assigned = True
                 break
 
@@ -338,7 +347,7 @@ class TeacherManager:
 
         for course in courses:
 
-            if course["course_id"].lower() == course_id.lower():
+            if course["course_id"].upper() == course_id.upper():
 
                 found_course = True
 
@@ -365,7 +374,7 @@ class TeacherManager:
                             )
                             
                             print("=" * 40)
-                            return
+                            break
                 
         if not found_course:
             print("Course Not Found.")
@@ -375,6 +384,8 @@ class TeacherManager:
     def enter_grades(self, logged_in_user):
         teacher = self.get_teacher_data(logged_in_user)
         
+        assigned=False
+        
         if not teacher:
             print("Teacher not found.")
             return
@@ -382,11 +393,11 @@ class TeacherManager:
         courses = load_data("data/courses.json")
         students = load_data("data/students.json")
         
-        course_id = input("Enter Course ID: ").strip()
+        course_id = input("Enter Course ID: ").strip().upper()
         
         for teacher_course in teacher["courses"]:
 
-            if teacher_course.lower() == course_id.lower():
+            if teacher_course.upper() == course_id.upper():
                 assigned = True
                 break
 
@@ -403,7 +414,7 @@ class TeacherManager:
         enrolled = False
         
         for course in courses:
-            if course["course_id"].lower() == course_id.lower():
+            if course["course_id"].upper() == course_id.upper():
                 if student_id in course["enrolled_students"]:
                     enrolled = True
                 break
@@ -422,7 +433,7 @@ class TeacherManager:
             if student["student_id"] == student_id:
                 if "grades" not in student:
                     student["grades"] = {}
-                student["grades"][course_id] = grade_value
+                student["grades"][course_id.upper()] = grade_value
                 save_data("data/students.json", students)
                 print("Grade Added Successfully")
                 return
@@ -431,19 +442,17 @@ class TeacherManager:
         
         teacher = self.get_teacher_data(logged_in_user)
         students = load_data("data/students.json")
-        
-        course_id = input("Enter Course ID: ").strip()
              
         if not teacher:
             print("Teacher not found.")
             return
         
-        course_id = input("Enter Course ID: ").strip()
+        course_id = input("Enter Course ID: ").strip().upper()
         
         
         for teacher_course in teacher["courses"]:
         
-            if teacher_course.lower() == course_id.lower():
+            if teacher_course.upper() == course_id.upper():
                 assigned = True
                 break
         

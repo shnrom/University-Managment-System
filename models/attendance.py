@@ -5,12 +5,12 @@ def attendance(logged_in_teacher):
         courses = load_data("data/courses.json")
         attendance_data = load_data("data/attendance.json")
         
-        course_id = input("Enter Course ID: ").strip()
+        course_id = input("Enter Course ID: ").strip().upper()
 
         teacher_courses = logged_in_teacher["courses"]
         is_assigned = False
         for course in teacher_courses:
-            if course.lower() == course_id.lower():
+            if course.upper() == course_id.upper():
                 is_assigned = True
                 break
 
@@ -26,7 +26,7 @@ def attendance(logged_in_teacher):
 
         enrolled = False
         for course in courses:
-            if course["course_id"].lower() == course_id.lower():
+            if course["course_id"].upper() == course_id.upper():
                 if student_id in course["enrolled_students"]:
                     enrolled = True
                 break

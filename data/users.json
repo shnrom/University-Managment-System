@@ -13,5 +13,15 @@
         "email": "2600001@student.uni.edu",
         "password": "123",
         "role": "Student"
+    },
+    {
+        "email": "2600002@student.uni.edu",
+        "password": "1234",
+        "role": "Student"
+    },
+    {
+        "email": "1002@teacher.uni.edu",
+        "password": "12345",
+        "role": "Teacher"
     }
 ]

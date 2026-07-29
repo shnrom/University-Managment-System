@@ -84,7 +84,7 @@ while True:
                     elif sub_choice == "6":
                         course_manager.assign_teacher()
                     elif sub_choice == "7":
-                        course_manager.register_course()
+                        course_manager.register_student()
                     elif sub_choice == "0":
                         break
             
@@ -146,9 +146,9 @@ while True:
             elif choice == "2":
                 student_manager.view_courses(user)
             elif choice == "3":
-                course_manager.register_student(user)
+                course_manager.register_course(user)
             elif choice == "4":
-                course_manager.drop_student_from_course(user)
+                course_manager.drop_course(user)
             elif choice == "5":
                 student_manager.view_grades(user)
             elif choice == "6":
