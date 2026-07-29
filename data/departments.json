@@ -1,0 +1,14 @@
+[
+    {
+        "department_id": "EPM",
+        "name": "Electrical Power",
+        "building": "B3",
+        "head_of_department": "None"
+    },
+    {
+        "department_id": "CSE",
+        "name": "Computer",
+        "building": "B202",
+        "head_of_department": "None"
+    }
+]

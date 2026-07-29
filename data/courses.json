@@ -1,0 +1,14 @@
+[
+    {
+        "course_id": "CSE123",
+        "course_name": "Programming using python",
+        "department": "Computer",
+        "credit_hours": 3,
+        "teacher_ids": [
+            1001
+        ],
+        "enrolled_students": [
+            2600001
+        ]
+    }
+]

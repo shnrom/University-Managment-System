@@ -1,0 +1,21 @@
+[
+    {
+        "student_id": 2600001,
+        "first_name": "Ahmed",
+        "last_name": "Mamon",
+        "email": "2600001@student.uni.edu",
+        "password": "123",
+        "role": "Student",
+        "phone": "1",
+        "date_of_birth": "1",
+        "department": "Computer",
+        "gender": "male",
+        "academic_level": "3",
+        "courses": [
+            "CSE123"
+        ],
+        "grades": {
+            "CSE123": 80.0
+        }
+    }
+]

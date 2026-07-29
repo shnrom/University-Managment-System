@@ -1,0 +1,15 @@
+[
+    {
+        "teacher_id": 1001,
+        "first_name": "Ahmed",
+        "last_name": "Mamon",
+        "email": "1001@teacher.uni.edu",
+        "password": "123",
+        "phone": "123",
+        "department": "Electrical Power",
+        "office": "B102",
+        "courses": [
+            "CSE123"
+        ]
+    }
+]

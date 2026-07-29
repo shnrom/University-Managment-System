@@ -1,0 +1,17 @@
+[
+    {
+        "email": "admin123@admin.uni.edu",
+        "password": "Aa1162006",
+        "role": "Admin"
+    },
+    {
+        "email": "1001@teacher.uni.edu",
+        "password": "123",
+        "role": "Teacher"
+    },
+    {
+        "email": "2600001@student.uni.edu",
+        "password": "123",
+        "role": "Student"
+    }
+]
